@@ -51,6 +51,12 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <div className="border-b border-amber-900/50 bg-amber-950/60 px-4 py-2 text-center text-xs text-amber-200">
+        Demo project for an internship assignment. Simulated gateway only — do
+        not enter real card details. Use test numbers such as 4242 4242 4242
+        4242.
+      </div>
+
       <header className="border-b border-zinc-900 bg-zinc-950/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
