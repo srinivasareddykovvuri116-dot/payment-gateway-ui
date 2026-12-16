@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { Logo } from './components/Logo';
 import { PaymentForm } from './components/PaymentForm';
 import { StatusScreen } from './components/StatusScreen';
 import { TransactionDetailModal } from './components/TransactionDetailModal';
@@ -52,13 +53,16 @@ export function App() {
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       <header className="border-b border-zinc-900 bg-zinc-950/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <div>
-            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-100">
-              Payment Gateway Sandbox
-            </h1>
-            <p className="text-xs text-zinc-400">
-              React + Zustand + Mock Gateway Lifecycle & Retry Engine
-            </p>
+          <div className="flex items-center gap-3">
+            <Logo />
+            <div>
+              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-100">
+                Payment Gateway Sandbox
+              </h1>
+              <p className="text-xs text-zinc-400">
+                React + Zustand + Mock Gateway Lifecycle & Retry Engine
+              </p>
+            </div>
           </div>
           <span className="hidden sm:inline-block rounded-full border border-red-500/30 bg-red-950/40 px-3 py-1 font-mono text-xs text-red-300">
             6s Abort · Max 3 Retries
