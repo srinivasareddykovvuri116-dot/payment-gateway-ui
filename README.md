@@ -22,7 +22,7 @@ It includes retry handling, idempotent transaction IDs, and persistent transacti
 
 ## Project links
 
-- **Live demo:** https://payment-gateway-6e0eutwktv.vercel.app/
+- **Live demo:** https://payment-gateway-6e0eutwkt.vercel.app/
 - **GitHub repository:** https://github.com/srinivasareddykovvuri116-dot/payment-gateway-ui
 
 ## Tech stack
