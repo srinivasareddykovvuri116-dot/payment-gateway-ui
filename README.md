@@ -1,287 +1,394 @@
 # Payment Gateway UI
 
-A React + TypeScript payment gateway front end built for the **React.js Intern
-Frontend Assignment (Round 1)**. It collects card details with live validation,
-simulates a payment gateway with a mock service, and manages the full payment
-lifecycle (Idle → Processing → Success / Failed / Timeout) with retry handling,
-idempotent transaction IDs and persistent transaction history. No third-party
-payment SDK (Stripe, Razorpay, PayPal, etc.) is used.
+A React + TypeScript payment gateway front end built for the **React.js Intern Frontend Assignment (Round 1)**.
+
+The application collects card details with live validation, simulates payment processing through a mock gateway, and manages the payment lifecycle:
+
+**Idle → Processing → Success / Failed / Timeout**
+
+It includes retry handling, idempotent transaction IDs, and persistent transaction history. This is a frontend demonstration project; it does not use a third-party payment SDK such as Stripe, Razorpay, or PayPal.
+
+> **Note:** This project uses a mock payment gateway. It does not process real payments. Use only the sample test data provided in this README.
+
+---
 
 ## Author
 
-| | |
+| Detail | Information |
 |---|---|
 | **Name** | Kovvuri Rudra Satya Srinivasa Reddy |
 | **Email** | srinivasareddykovvuri116@gmail.com |
-| **GitHub** | https://github.com/srinivasareddykovvuri116-dot |
+| **GitHub** | [srinivasareddykovvuri116-dot](https://github.com/srinivasareddykovvuri116-dot) |
 
-## Links
+## Project links
 
-- **Live demo:** https://payment-gateway-6e0eutwkt.vercel.app/
-- **Repository:** https://github.com/srinivasareddykovvuri116-dot/payment-gateway-ui
+- **Live demo:** [Payment Gateway UI](https://payment-gateway-6e0eutwktv.vercel.app/)
+- **GitHub repository:** [payment-gateway-ui](https://github.com/srinivasareddykovvuri116-dot/payment-gateway-ui)
 
 ## Tech stack
 
-| Area | Choice |
+| Area | Technology |
 |---|---|
-| Framework | React (with StrictMode) |
-| Language | TypeScript (no `any`) |
+| Frontend framework | React with StrictMode |
+| Language | TypeScript (without `any`) |
 | Build tool | Vite |
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`) |
 | Global state | Zustand |
-| Gateway | Mock service in the frontend (`setTimeout` + `AbortSignal`) |
-| Persistence | `localStorage` |
+| Mock gateway | Frontend service using `setTimeout` and `AbortSignal` |
+| Persistence | Browser `localStorage` |
+
+---
 
 ## Getting started
 
 ### Prerequisites
+
 - Node.js 18 or newer
 - npm
 
-### Install and run
+### Installation
+
+Clone the repository and install its dependencies:
+
 ```bash
 git clone https://github.com/srinivasareddykovvuri116-dot/payment-gateway-ui.git
 cd payment-gateway-ui
 npm install
+```
+
+### Run locally
+
+Start the Vite development server:
+
+```bash
 npm run dev
 ```
-The app runs at http://localhost:5173.
 
-### Scripts
-| Command | What it does |
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Available scripts
+
+| Command | Description |
 |---|---|
-| `npm run dev` | Start the Vite dev server |
-| `npm run build` | Type-check (`tsc -b`) and create a production build in `dist/` |
-| `npm run preview` | Serve the production build locally |
+| `npm run dev` | Starts the Vite development server |
+| `npm run build` | Runs TypeScript checks (`tsc -b`) and creates the production build in `dist/` |
+| `npm run preview` | Serves the production build locally |
 
-### Deployment
-Deployed as a static site on Vercel (framework preset: Vite, build command
-`npm run build`, output directory `dist`). There is no backend to deploy.
-The app must be served over HTTPS (or localhost) because it uses
-`crypto.randomUUID()`, which needs a secure context.
+## Deployment
+
+The application is deployed as a static site on **Vercel**.
+
+| Setting | Value |
+|---|---|
+| Framework preset | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+
+There is no backend to deploy. The application should be served over HTTPS (or localhost) because it uses `crypto.randomUUID()`, which requires a secure context.
+
+---
 
 ## Project structure
 
-```
-src/
-├── components/
-│   ├── Logo.tsx                   App logo (inline SVG)
-│   ├── PaymentForm.tsx            Form layout and wiring
-│   ├── FormField.tsx              Reusable labelled input with linked error message
-│   ├── formStyles.ts              Shared Tailwind class constants for fields
-│   ├── CardPreview.tsx            Live card preview
-│   ├── StatusScreen.tsx           Result screens, retry button, receipt
-│   ├── TransactionHistory.tsx     History list
-│   └── TransactionDetailModal.tsx Accessible detail dialog
-├── hooks/
-│   ├── usePaymentForm.ts          Form state, formatting, per-field validation
-│   ├── usePaymentFlow.ts          Lifecycle, 6s abort, retry, idempotency
-│   └── useSlowNetworkNotice.ts    "Taking longer than usual" notice
-├── services/
-│   └── mockGateway.ts             Mock gateway (payload + AbortSignal → Promise)
-├── store/
-│   └── usePaymentStore.ts         Zustand store (lifecycle, history, selection)
-├── types/
-│   └── payment.ts                 PaymentPayload, Transaction, PaymentStatus, CardType...
-├── utils/
-│   ├── cardUtils.ts               Formatting, card detection, input sanitizers
-│   ├── validation.ts              Field validation rules
-│   └── storage.ts                 localStorage load/save helpers
-├── App.tsx                        Page layout and focus handling
-├── main.tsx                       Entry point
-└── index.css                      Tailwind import and base styles
-public/
-└── favicon.svg                    App icon
+```text
+payment-gateway-ui/
+├── public/
+│   └── favicon.svg
+└── src/
+    ├── components/
+    │   ├── Logo.tsx
+    │   ├── PaymentForm.tsx
+    │   ├── FormField.tsx
+    │   ├── formStyles.ts
+    │   ├── CardPreview.tsx
+    │   ├── StatusScreen.tsx
+    │   ├── TransactionHistory.tsx
+    │   └── TransactionDetailModal.tsx
+    ├── hooks/
+    │   ├── usePaymentForm.ts
+    │   ├── usePaymentFlow.ts
+    │   └── useSlowNetworkNotice.ts
+    ├── services/
+    │   └── mockGateway.ts
+    ├── store/
+    │   └── usePaymentStore.ts
+    ├── types/
+    │   └── payment.ts
+    ├── utils/
+    │   ├── cardUtils.ts
+    │   ├── validation.ts
+    │   └── storage.ts
+    ├── App.tsx
+    ├── main.tsx
+    └── index.css
 ```
 
-Separation of concerns: components only render; validation, formatting, API calls and
-lifecycle logic live in `utils/`, `hooks/` and `services/`.
+### Separation of concerns
+
+- **Components:** UI rendering and layout.
+- **Hooks:** Form state, validation flow, payment lifecycle, retry handling, and slow-network feedback.
+- **Services:** Mock payment gateway logic.
+- **Store:** Global payment state and transaction history.
+- **Utilities:** Card formatting, card detection, validation rules, and local storage helpers.
+- **Types:** Shared TypeScript types for payment data and transactions.
+
+---
 
 ## Features
 
-### Payment form
-- Fields: cardholder name, card number, expiry (MM/YY), CVV, amount, currency.
-- Validation is per field: errors appear on blur, then update as the user types.
-  Errors are never all shown at once on submit.
-- The **Pay Now** button is disabled until the whole form is valid.
-- Every input has a visible label. Errors are linked with `aria-describedby` and
-  `aria-invalid`, and announced with `role="alert"`.
+### 1. Payment form
 
-### Validation rules
-| Field | Rule |
+- Cardholder name, card number, expiry date, CVV, amount, and currency fields.
+- Per-field validation: errors appear on blur and update as the user types.
+- The **Pay Now** button remains disabled until the form is valid.
+- Visible labels for all inputs.
+- Accessible error messages connected with `aria-describedby` and `aria-invalid`, and announced using `role="alert"`.
+
+### 2. Validation rules
+
+| Field | Validation |
 |---|---|
-| Cardholder name | Required, at least 2 characters, letters (any language), spaces, dots, hyphens and apostrophes only |
-| Card number | Required; 16 digits (15 for Amex) |
-| Expiry | Must match `MM/YY`, month 01–12, and must not be in the past (current month is still valid) |
-| CVV | 3 digits, or 4 digits for Amex; re-validated when the card type changes |
-| Amount | Required, greater than 0, at most 1,000,000; max 2 decimal places; digits and `.` only |
-| Currency | INR or USD |
+| Cardholder name | Required; at least 2 characters. Allows letters from any language, spaces, dots, hyphens, and apostrophes. |
+| Card number | Required; 16 digits, or 15 digits for Amex. |
+| Expiry date | Must use `MM/YY`; month must be 01–12; expired dates are rejected. The current month is valid. |
+| CVV | 3 digits, or 4 digits for Amex. Revalidated when the detected card type changes. |
+| Amount | Required; greater than 0 and at most 1,000,000; maximum 2 decimal places; digits and `.` only. |
+| Currency | INR or USD. |
 
-### Card handling
-- Card number auto-formats with a space every 4 digits (`4242 4242 4242 4242`).
-- Card type is detected from the leading digits and shown as a badge in the preview
-  and a "Detected:" label:
-  - **Visa**: starts with `4`
-  - **Mastercard**: `51–55` and `2221–2720`
-  - **Amex**: `34` or `37` (number capped at 15 digits, CVV length 4)
-- Expiry auto-inserts the `/`. CVV length is limited by card type.
+### 3. Card detection and formatting
 
-### Live card preview
-Shows the formatted card number, cardholder name, expiry date, card type badge and
-the amount in the selected currency, updating as the user types. Placeholders
-(`•••• •••• •••• ••••`, `CARDHOLDER NAME`, `MM/YY`) show when fields are empty.
+- Card numbers are automatically formatted with a space after every four digits.
+- Card type is detected from the leading digits and shown in the form and card preview.
 
-### Payment lifecycle
-States: **Idle, Processing, Success, Failed, Timeout**. On submit the form is
-replaced by a status screen with a distinct title, colour badge and message for each
-state. Processing lasts about 2 seconds in the normal case. Success shows a receipt
-(amount, card, attempts used, transaction ID); failures show the gateway's reason.
+Supported card types:
 
-### Mock gateway (`services/mockGateway.ts`)
-`processPaymentRequest(payload, signal)` returns a Promise and randomises the outcome
-inside the service:
+| Card type | Detection rule | CVV length |
+|---|---|---|
+| Visa | Starts with `4` | 3 digits |
+| Mastercard | Starts with `51–55` or `2221–2720` | 3 digits |
+| American Express (Amex) | Starts with `34` or `37` | 4 digits |
+
+The expiry field automatically inserts `/`, and the CVV input length is limited according to the detected card type.
+
+### 4. Live card preview
+
+The preview updates as the user enters:
+
+- Formatted card number
+- Cardholder name
+- Expiry date
+- Detected card type
+- Amount and selected currency
+
+Placeholders are displayed when fields are empty.
+
+### 5. Payment lifecycle
+
+The application supports five payment states:
+
+| State | Behaviour |
+|---|---|
+| Idle | The user can enter payment details. |
+| Processing | Displays a processing screen while the mock gateway handles the request. |
+| Success | Displays a successful payment message and receipt. |
+| Failed | Displays the payment failure reason. |
+| Timeout | Displays a timeout message when the request exceeds the allowed time. |
+
+In the normal mock-gateway case, processing takes approximately 2 seconds. A successful receipt includes the amount, card details, attempts used, and transaction ID.
+
+### 6. Mock payment gateway
+
+The service is implemented in `src/services/mockGateway.ts`.
+
+`processPaymentRequest(payload, signal)` returns a Promise and randomly selects an outcome:
 
 | Outcome | Probability | Behaviour |
-|---|---|---|
-| Success | ~60% | Resolves after 2s |
-| Failed | ~25% | Resolves after 2s with a reason (for example "Insufficient funds", "Card declined by issuing bank", "Do not honor", "Suspected fraud — transaction blocked") |
-| Timeout | ~15% | Would respond after 8s |
+|---|---:|---|
+| Success | Approximately 60% | Resolves after 2 seconds. |
+| Failed | Approximately 25% | Resolves after 2 seconds with a failure reason. |
+| Timeout | Approximately 15% | The mock response would take 8 seconds. |
 
-Delays use `setTimeout`. The service listens to the `AbortSignal` and rejects with an
-`AbortError` when it is aborted.
+Example failure reasons include:
 
-### Timeout handling
-The frontend starts a 6-second timer for every attempt and calls
-`AbortController.abort()` when it fires. The resulting `AbortError` moves the flow to
-the **Timeout** state. Timers and controllers are cleaned up on completion and on
-unmount. After about 3 seconds of waiting, a "taking longer than usual" message is
-shown.
+- Insufficient funds
+- Card declined by issuing bank
+- Do not honor
+- Suspected fraud — transaction blocked
 
-### Retry logic
-- Failed and timed-out payments offer a **Retry** button labelled
-  "Retry Payment (Attempt 2 of 3)". The current attempt is always shown as
-  "Attempt X of 3".
-- Maximum 3 attempts per transaction. After the third failed attempt the retry button
-  is disabled ("Retry unavailable") and a final failure message is shown.
-- A retry reuses the same transaction ID, so the history never contains duplicates.
+The service uses `setTimeout` and listens to the supplied `AbortSignal`. If the request is aborted, it rejects with an `AbortError`.
 
-### Idempotency
-A transaction ID is generated once with `crypto.randomUUID()` before the first
-attempt and sent in every request (`PaymentPayload.transactionId`) for that payment.
+### 7. Timeout and slow-network handling
 
-### Transaction history
-- Shows amount, status, shortened ID and date/time for each transaction.
-- Persisted in `localStorage` (key `payflow_transactions_v1`), so it survives page
-  refreshes.
-- Click an entry to open a detail dialog (full ID, amount, cardholder, card type and
-  last 4 digits, attempts used, outcome note, timestamp).
-- Each transaction has one entry; retries update it in place (latest status wins).
-- A **Clear** button empties the history.
+- Each payment attempt has a 6-second timeout.
+- `AbortController.abort()` is called when the timeout is reached.
+- An `AbortError` moves the payment flow to the **Timeout** state.
+- Timers and abort controllers are cleaned up after completion and when the component unmounts.
+- After approximately 3 seconds, the user sees a **Taking longer than usual** message.
 
-### State management (Zustand)
-The store holds the lifecycle `status`, `statusMessage`, the active payment context
-(`transactionId`, `attempt`, `maxAttempts`), the `transactions` list and the selected
-transaction. Form field values stay in local `useState` inside `usePaymentForm`, as
-allowed by the brief.
+### 8. Retry handling
 
-**Why Zustand instead of Redux Toolkit:** the state is small and has a handful of
-actions. Zustand needs no providers, reducers or action boilerplate, and the store can
-be read with `getState()` outside React (used by the double-submit guard and retry).
+- Failed and timed-out payments can be retried.
+- A maximum of 3 attempts is allowed per transaction.
+- The current attempt is displayed as `Attempt X of 3`.
+- After the third unsuccessful attempt, retry is unavailable and a final failure message is displayed.
+- Retries reuse the original transaction ID, preventing duplicate history entries.
 
-### Error handling
-- **Gateway failures** (a returned `Failed` response) and **network errors** (any
-  non-abort error) are handled in separate branches.
-- Timeouts (abort) are a third, separate state.
-- Raw error objects are never shown; users always see a friendly message, for example
-  "Unable to reach the payment network. Please check your connection and try again."
-- Storage errors (quota, restricted environments) are caught and ignored safely.
+### 9. Idempotency
 
-### Real-world payment UX
-- **Double-submit prevention:** the form is replaced while processing, and
-  `executeAttempt` ignores calls while the status is Processing.
-- **Slow network feedback:** processing spinner plus a delayed "taking longer than
-  usual" notice.
-- **Clear feedback at every stage:** status badge, attempt counter, messages and a
-  receipt.
-- **Sensitive data:** the full card number and CVV are never stored or sent in the
-  payload; only the last 4 digits and card type are kept.
+A transaction ID is generated once using `crypto.randomUUID()` before the first attempt.
 
-### Accessibility
-- Visible labels on all inputs; errors linked via `aria-describedby`.
-- Result screen is an `aria-live` region, and focus moves to its heading after each
-  state change (including retries).
-- After "New Payment" / "Back to Form", focus returns to the first form field.
-- The detail dialog uses `role="dialog"` and `aria-modal`, moves focus in, traps Tab,
-  closes with Esc, and returns focus to the item that opened it.
+The same `PaymentPayload.transactionId` is reused for every retry of that payment.
+
+### 10. Transaction history
+
+- Displays the transaction amount, status, shortened transaction ID, and date/time.
+- Persists transactions in `localStorage` using the key `payflow_transactions_v1`.
+- Selecting a transaction opens a detail dialog containing its full ID, amount, cardholder, card type, last four card digits, attempts used, outcome note, and timestamp.
+- Retries update the existing transaction instead of creating duplicate entries.
+- A **Clear** button removes the transaction history.
+
+### 11. State management with Zustand
+
+The Zustand store manages:
+
+- Payment lifecycle status and status message
+- Active payment context (`transactionId`, `attempt`, and `maxAttempts`)
+- Transaction history
+- Selected transaction
+
+Form field values remain in local React `useState` inside `usePaymentForm`.
+
+**Why Zustand?**
+
+The application has a relatively small amount of global state and a limited set of actions. Zustand avoids the provider, reducer, and action boilerplate required by Redux Toolkit. Its `getState()` API also allows the store to be accessed outside React, including in the double-submit guard and retry logic.
+
+### 12. Error handling
+
+- Gateway failures and network errors are handled separately.
+- Aborted requests are handled as timeouts.
+- Raw error objects are not displayed to users; friendly messages are used instead.
+- Storage errors, such as quota or restricted-environment errors, are caught safely.
+
+### 13. Accessibility
+
+- All form inputs have visible labels.
+- Validation errors are linked to their inputs.
+- The result screen uses an `aria-live` region.
+- Focus moves to the result heading after payment state changes, including retries.
+- Focus returns to the first form field after selecting **New Payment** or **Back to Form**.
+- The transaction detail dialog uses `role="dialog"` and `aria-modal`, moves focus into the dialog, traps Tab navigation, closes with Escape, and restores focus to the opening item.
 - Timestamps use the semantic `<time>` element.
 
-### Responsiveness
-Mobile-first Tailwind layout designed for 375px and 1280px: single column on mobile,
-form and history side by side on large screens, fields stack on small screens.
+### 14. Responsive design
 
-### Branding
-A custom inline-SVG logo (payment card with a verified check badge) is shown in the
-header and used as the browser favicon (`public/favicon.svg`).
+The layout uses a mobile-first Tailwind CSS approach.
 
-## Testing the app
+- On mobile, the form and transaction history use a single-column layout.
+- On larger screens, the form and history appear side by side.
+- Fields stack on smaller screens.
+- The layout is designed for viewport widths of 375px and 1280px.
 
-Any 16-digit number is accepted (Amex: 15 digits). Example data:
+### 15. Branding
 
-| Card | Number | CVV | Expiry |
+A custom inline SVG logo, featuring a payment card and verified-check badge, is used in the application header and as the browser favicon (`public/favicon.svg`).
+
+---
+
+## Testing the application
+
+The mock application accepts any 16-digit card number (15 digits for Amex) that satisfies its configured validation rules. The Luhn checksum is not enforced.
+
+### Sample test data
+
+Use these sample values to test the supported card types:
+
+| Card type | Card number | CVV | Expiry |
 |---|---|---|---|
-| Visa | 4242 4242 4242 4242 | 123 | 08/28 |
-| Mastercard | 5555 5555 5555 4444 | 123 | 08/28 |
-| Mastercard (2-series) | 2221 0000 0000 0009 | 123 | 12/27 |
-| Amex | 3782 8224 6310 005 | 1234 | 08/28 |
+| Visa | `4242 4242 4242 4242` | `123` | `08/28` |
+| Mastercard | `5555 5555 5555 4444` | `123` | `08/28` |
+| Mastercard (2-series) | `2221 0000 0000 0009` | `123` | `12/27` |
+| American Express | `3782 8224 6310 005` | `1234` | `08/28` |
 
-Use any name (for example `Tony Stark`) and any amount (for example `1500.00`).
+For the other fields, you can use:
 
-Validation examples: expiry `11/26` or `01/20` → "Card has expired."; expiry `13/28`
-→ "Invalid month"; Visa with CVV `12` → "CVV must be 3 digits."; amount `0` → "Amount
-must be greater than 0."
+| Field | Example |
+|---|---|
+| Cardholder name | `Tony Stark` |
+| Amount | `1500.00` |
+| Currency | `INR` |
 
-Outcomes are random. To force one while developing, temporarily change `roll` in
-`src/services/mockGateway.ts` to `0.1` (success), `0.7` (failure) or `0.9` (timeout),
-then restore `Math.random()`.
+These are demonstration values only. Do not enter real card details.
+
+### Validation test cases
+
+| Test | Input | Expected result |
+|---|---|---|
+| Empty cardholder name | Empty value | Required-field error |
+| Short cardholder name | `A` | Minimum 2 characters |
+| Invalid expiry month | `13/28` | `Invalid month` |
+| Expired card | `01/20` | `Card has expired.` |
+| Invalid Visa CVV | `12` | `CVV must be 3 digits.` |
+| Zero amount | `0` | `Amount must be greater than 0.` |
+| More than 2 decimal places | `100.123` | Maximum 2 decimal places |
+
+### Testing payment outcomes
+
+Payment outcomes are random. During development, you can temporarily change the random value in `src/services/mockGateway.ts` to force an outcome:
+
+```typescript
+const roll = 0.1; // Success
+```
+
+```typescript
+const roll = 0.7; // Failed
+```
+
+```typescript
+const roll = 0.9; // Timeout
+```
+
+Restore the original `Math.random()` behaviour after testing.
+
+---
 
 ## Assumptions
 
-- A frontend mock gateway is used (allowed by the brief); no backend was built.
-- The **Luhn checksum is not enforced**, so reviewers can test with arbitrary card
-  numbers. `isValidLuhn` exists in `utils/cardUtils.ts` if stricter validation is
-  wanted.
+- The frontend mock gateway is used as permitted by the assignment; no backend has been implemented.
+- Luhn checksum validation is not enforced so reviewers can test with arbitrary card numbers. An `isValidLuhn` utility exists in `utils/cardUtils.ts` if stricter validation is required.
 - A card expiring in the current month is treated as valid.
-- Amex numbers use the same 4-digit grouping as other cards, as the brief specifies
-  spaces every 4 digits.
-- Amounts are limited to 1,000,000 per transaction.
-- The mock gateway never throws a non-abort network error, so the network-error
-  branch exists in the frontend but is not triggered in the demo.
-- History keeps the latest status per transaction ID.
+- Amex card numbers use the same four-digit grouping format as other supported cards.
+- The maximum transaction amount is 1,000,000.
+- The mock gateway does not generate non-abort network errors, so the frontend network-error branch is present but is not triggered by the demo service.
+- Transaction history keeps the latest status for each transaction ID.
 
 ## Known limitations
 
-- No automated tests.
-- Refreshing during an in-flight payment drops that attempt; it is not recorded.
-- Only INR and USD are supported.
-- Dark theme only.
+- Automated tests have not been added.
+- Refreshing the page during an in-flight payment drops that attempt; it is not recorded.
+- Only INR and USD currencies are supported.
+- The application currently supports a dark theme only.
 
-## Brief compliance summary
+## Assignment compliance
 
 | Requirement | Status |
 |---|---|
-| Payment form with real-time per-field validation, submit disabled until valid | Done |
-| Card auto-format, type detection and badge, past-expiry rejection, CVV rules | Done |
-| INR/USD currency selector | Done |
-| Live card preview | Done |
-| Lifecycle states with distinct result screens, ~2s processing | Done |
-| Mock gateway service with AbortSignal, 60/25/15 outcomes | Done |
-| 6s timeout via AbortController | Done |
-| Retry (max 3, attempt counter, same transaction ID, final failure message) | Done |
-| Transaction history persisted in localStorage with detail view | Done |
-| Idempotency via `crypto.randomUUID()` | Done |
-| Modular code, folder structure, logic outside JSX | Done |
-| TypeScript with defined types, no `any` | Done |
-| Zustand global state | Done |
-| Separate network vs API error handling, friendly messages | Done |
-| Responsive (375px / 1280px) and accessible | Done |
-| Deployment and README | Done |
+| Payment form with per-field validation and disabled submit until valid | Completed |
+| Card formatting, type detection, badge, expiry validation, and CVV rules | Completed |
+| INR/USD currency selector | Completed |
+| Live card preview | Completed |
+| Payment lifecycle with distinct result screens | Completed |
+| Mock gateway with AbortSignal and 60/25/15 outcome probabilities | Completed |
+| 6-second timeout using AbortController | Completed |
+| Retry handling with a maximum of 3 attempts and the same transaction ID | Completed |
+| Transaction history persisted in localStorage with a detail view | Completed |
+| Idempotency using `crypto.randomUUID()` | Completed |
+| Modular project structure and separation of concerns | Completed |
+| TypeScript types without `any` | Completed |
+| Zustand global state management | Completed |
+| Separate gateway/network error handling and friendly messages | Completed |
+| Responsive layout and accessibility support | Completed |
+| Deployment and project documentation | Completed |
+
+---
+
+**Built with React, TypeScript, Vite, Tailwind CSS, and Zustand.**
