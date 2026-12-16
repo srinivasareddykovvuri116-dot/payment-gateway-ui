@@ -17,7 +17,7 @@ payment SDK (Stripe, Razorpay, PayPal, etc.) is used.
 
 ## Links
 
-- **Live demo:** <add-your-deployed-url>
+- **Live demo:** https://payment-gateway-ui-seven.vercel.app/
 - **Repository:** https://github.com/srinivasareddykovvuri116-dot/payment-gateway-ui
 
 ## Tech stack
@@ -55,7 +55,7 @@ The app runs at http://localhost:5173.
 | `npm run preview` | Serve the production build locally |
 
 ### Deployment
-Deployed as a static site on Vercel/Netlify (framework preset: Vite, build command
+Deployed as a static site on Vercel (framework preset: Vite, build command
 `npm run build`, output directory `dist`). There is no backend to deploy.
 The app must be served over HTTPS (or localhost) because it uses
 `crypto.randomUUID()`, which needs a secure context.
@@ -65,6 +65,7 @@ The app must be served over HTTPS (or localhost) because it uses
 ```
 src/
 ├── components/
+│   ├── Logo.tsx                   App logo (inline SVG)
 │   ├── PaymentForm.tsx            Form layout and wiring
 │   ├── FormField.tsx              Reusable labelled input with linked error message
 │   ├── formStyles.ts              Shared Tailwind class constants for fields
@@ -89,6 +90,8 @@ src/
 ├── App.tsx                        Page layout and focus handling
 ├── main.tsx                       Entry point
 └── index.css                      Tailwind import and base styles
+public/
+└── favicon.svg                    App icon
 ```
 
 Separation of concerns: components only render; validation, formatting, API calls and
@@ -213,8 +216,12 @@ be read with `getState()` outside React (used by the double-submit guard and ret
 - Timestamps use the semantic `<time>` element.
 
 ### Responsiveness
-Mobile-first Tailwind layout, tested at 375px and 1280px: single column on mobile,
+Mobile-first Tailwind layout designed for 375px and 1280px: single column on mobile,
 form and history side by side on large screens, fields stack on small screens.
+
+### Branding
+A custom inline-SVG logo (payment card with a verified check badge) is shown in the
+header and used as the browser favicon (`public/favicon.svg`).
 
 ## Testing the app
 
