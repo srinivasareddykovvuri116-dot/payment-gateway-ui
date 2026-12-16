@@ -1,8 +1,6 @@
 import type { CardType, PaymentFormData, ValidationErrors } from '../types/payment';
 import { detectCardType, stripNonDigits } from './cardUtils';
 
-const AMOUNT_FORMAT_REGEX = /^\d+(\.\d{1,2})?$/;
-
 export const validateField = (
   name: keyof PaymentFormData,
   value: string,
@@ -64,12 +62,8 @@ export const validateField = (
     }
 
     case 'amount': {
-      const trimmed = value.trim();
-      const num = parseFloat(trimmed);
-      if (!trimmed || Number.isNaN(num)) return 'Amount is required.';
-      if (!AMOUNT_FORMAT_REGEX.test(trimmed)) {
-        return 'Enter a valid amount with up to 2 decimal places.';
-      }
+      const num = parseFloat(value);
+      if (!value || Number.isNaN(num)) return 'Amount is required.';
       if (num <= 0) return 'Amount must be greater than 0.';
       if (num > 1_000_000) return 'Amount exceeds single transaction limit.';
       return undefined;
